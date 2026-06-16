@@ -88,7 +88,7 @@ function CourseDetails() {
             {/* Curriculum accordion */}
             <Section title="Curriculum">
               <div className="space-y-3">
-                {course.curriculum.map((m, i) => (
+                {course.curriculum.map((m: { title: string; lessons: string[] }, i: number) => (
                   <div key={m.title} className="overflow-hidden rounded-2xl border border-border bg-surface">
                     <button
                       onClick={() => setOpen(open === i ? null : i)}
@@ -103,7 +103,7 @@ function CourseDetails() {
                     <div className={`grid transition-all duration-300 ${open===i ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                       <div className="overflow-hidden">
                         <ul className="space-y-2 border-t border-border px-5 py-4 text-sm text-muted-foreground">
-                          {m.lessons.map((l) => (
+                          {m.lessons.map((l: string) => (
                             <li key={l} className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> {l}</li>
                           ))}
                         </ul>
